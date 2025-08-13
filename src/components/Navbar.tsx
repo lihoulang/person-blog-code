@@ -11,6 +11,7 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [unreadMessagesCount, setUnreadMessagesCount] = useState(0);
   
   // 使用AuthContext
@@ -54,27 +55,57 @@ export default function Navbar() {
       if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target as Node)) {
         setIsMobileMenuOpen(false);
       }
+      
+      // 关闭更多菜单
+      if (showMoreMenu) {
+        const target = event.target as Element;
+        if (!target.closest('.more-menu-container')) {
+          setShowMoreMenu(false);
+        }
+      }
     }
     
     // 只在菜单打开时添加事件监听器
-    if (isMobileMenuOpen) {
+    if (isMobileMenuOpen || showMoreMenu) {
       document.addEventListener('mousedown', handleClickOutside);
     }
     
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [isMobileMenuOpen]);
+  }, [isMobileMenuOpen, showMoreMenu]);
 
-  // 导航链接
-  const navLinks = [
+  // 主要导航链接（显示在主导航栏）
+  const mainNavLinks = [
     { href: '/', label: '首页' },
     { href: '/blog', label: '博客' },
-    { href: '/tags', label: '标签' },
-    { href: '/roadmap', label: '项目规划' },
-    { href: '/changelog', label: '更新日志' },
-    { href: '/about', label: '关于' },
+    { href: '/soul', label: '💫 Soul' },
+    { href: '/xiaohongshu', label: '小红书爬虫' },
+    { href: '/math-exam', label: '数学真题爬虫' },
+    { href: '/web-crawler', label: '网络爬虫' },
+    { href: '/cart', label: '🛒 购物车' },
   ];
+
+  // 更多功能链接（收纳在"更多"下拉菜单）
+  const moreNavLinks = [
+    { href: '/pinduoduo-crawler', label: '拼多多商品爬虫', category: '爬虫工具' },
+    { href: '/math-solutions-shop', label: '考研数学真题解析', category: '学习工具' },
+    { href: '/tutoring', label: '🎓 在线辅导答疑', category: '学习工具' },
+    { href: '/resume', label: '📄 制作简历', category: '实用工具' },
+    { href: '/readbook', label: '📚 番茄读书', category: '实用工具' },
+    { href: '/marry', label: '💕 婚恋交友', category: '生活工具' },
+    { href: '/sale-problem', label: '📝 在线卖真题', category: '商城功能' },
+    { href: '/it-courses', label: '💻 IT课程', category: '学习工具' },
+    { href: '/interview', label: '🎯 面试题库', category: '学习工具' },
+    { href: '/todo', label: '✅ 个人待办', category: '实用工具' },
+    { href: '/tags', label: '标签', category: '网站功能' },
+    { href: '/roadmap', label: '项目规划', category: '网站功能' },
+    { href: '/changelog', label: '更新日志', category: '网站功能' },
+    { href: '/about', label: '关于', category: '网站功能' },
+  ];
+
+  // 所有导航链接（用于移动端菜单）
+  const allNavLinks = [...mainNavLinks, ...moreNavLinks];
   
   // 获取用户链接，根据登录状态显示不同选项
   const getUserLinks = () => {
@@ -115,8 +146,9 @@ export default function Navbar() {
 
           {/* 桌面导航 */}
           <div className="hidden md:flex items-center space-x-6">
-            <div className="flex space-x-4">
-              {navLinks.map(link => (
+            <div className="flex space-x-4 items-center">
+              {/* 主要导航链接 */}
+              {mainNavLinks.map(link => (
                 <Link 
                   key={link.href} 
                   href={link.href}
@@ -129,6 +161,63 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
+              
+              {/* 更多功能下拉菜单 */}
+              <div className="relative more-menu-container">
+                <button
+                  onClick={() => setShowMoreMenu(!showMoreMenu)}
+                  className={`px-2 py-1 rounded-md text-sm font-medium transition-colors duration-200 flex items-center space-x-1 ${
+                    moreNavLinks.some(link => link.href === pathname)
+                      ? 'text-blue-600 dark:text-blue-400'
+                      : 'text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400'
+                  }`}
+                >
+                  <span>更多功能</span>
+                  <svg 
+                    className={`w-4 h-4 transition-transform duration-200 ${showMoreMenu ? 'rotate-180' : ''}`} 
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                {/* 更多功能下拉内容 */}
+                {showMoreMenu && (
+                  <div className="absolute top-full left-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50 max-h-96 overflow-y-auto">
+                    {/* 按分类组织链接 */}
+                    {['爬虫工具', '学习工具', '实用工具', '生活工具', '商城功能', '网站功能'].map(category => {
+                      const categoryLinks = moreNavLinks.filter(link => link.category === category);
+                      if (categoryLinks.length === 0) return null;
+                      
+                      return (
+                        <div key={category} className="px-3 py-2">
+                          <div className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
+                            {category}
+                          </div>
+                          <div className="space-y-1">
+                            {categoryLinks.map(link => (
+                              <Link
+                                key={link.href}
+                                href={link.href}
+                                onClick={() => setShowMoreMenu(false)}
+                                className={`block px-3 py-2 text-sm rounded-md transition-colors duration-200 ${
+                                  pathname === link.href
+                                    ? 'text-blue-600 bg-blue-50 dark:text-blue-400 dark:bg-blue-900/20'
+                                    : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:text-blue-400 dark:hover:bg-gray-700'
+                                }`}
+                              >
+                                {link.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
             
             {/* 搜索框 */}
@@ -261,7 +350,7 @@ export default function Navbar() {
           </div>
 
           <div className="space-y-1">
-            {navLinks.map(link => (
+            {allNavLinks.map(link => (
               <Link
                 key={link.href}
                 href={link.href}

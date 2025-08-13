@@ -1,0 +1,55 @@
+
+> person-blog@0.1.0 dev
+> node server.js
+
+Socket.IO服务器初始化失败 (开发环境): Error: Cannot find module './src/lib/socket'
+Require stack:
+- /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/server.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1212:15)
+    at /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/require-hook.js:55:36
+    at Function.resolve (node:internal/modules/helpers:193:19)
+    at /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/server.js:28:34 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/server.js' ]
+}
+> 服务器运行在 http://localhost:3000
+ ✓ Compiled /api/interview-crawler/crawl in 102ms (58 modules)
+开始面试题爬取: { keywords: 'JavaScript React', maxResults: 3 }
+已从以下网站爬取面试题: LeetCode, 牛客网, GitHub面试题集
+数据库操作失败，但继续返回爬取数据: PrismaClientKnownRequestError: 
+Invalid `prisma.crawlerTask.create()` invocation:
+
+
+The table `main.CrawlerTask` does not exist in the current database.
+    at ri.handleRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:7459)
+    at ri.handleAndLogRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6784)
+    at ri.request (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6491)
+    at async l (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:130:9812)
+    at async POST (webpack-internal:///(rsc)/./src/app/api/interview-crawler/crawl/route.ts:29:33)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async NextCustomServer.requestHandlerImpl [as requestHandler] (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:383:13) {
+  code: 'P2021',
+  meta: { modelName: 'CrawlerTask', table: 'main.CrawlerTask' },
+  clientVersion: '6.13.0'
+}
+ POST /api/interview-crawler/crawl 200 in 236ms
+ ✓ Compiled in 102ms (58 modules)
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 3s (555 modules)
+ GET /_next/static/media/e4af272ccee01ff0-s.p.woff2 404 in 3241ms
+ ✓ Compiled in 223ms (273 modules)

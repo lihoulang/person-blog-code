@@ -8,6 +8,7 @@ import ShareButtons from '@/components/ShareButtons';
 import PostActions from '@/components/PostActions';
 import { generateArticleSchema, generateBreadcrumbSchema } from '@/lib/seo';
 import SEO from '@/components/SEO';
+import { marked } from 'marked';
 
 // 强制动态渲染，确保每次请求都获取最新数据
 export const dynamic = 'force-dynamic';
@@ -96,7 +97,10 @@ export default async function PostPage({ params }: PostPageProps) {
     
     // 合并结构化数据
     const structuredData = [articleSchema, breadcrumbSchema];
-    
+
+    // 修复Markdown渲染：将post.content转为HTML
+    const htmlContent = marked.parse(post.content || '');
+
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
@@ -168,8 +172,7 @@ export default async function PostPage({ params }: PostPageProps) {
             <meta itemProp="dateModified" content={post.date} />
             {post.description && <meta itemProp="description" content={post.description} />}
             {post.author && <meta itemProp="author" content={post.author} />}
-            
-            <div itemProp="articleBody" dangerouslySetInnerHTML={{ __html: post.content || '' }} />
+            <div itemProp="articleBody" dangerouslySetInnerHTML={{ __html: htmlContent }} />
           </article>
           
           {/* 点赞和收藏功能 */}
@@ -199,25 +202,6 @@ export default async function PostPage({ params }: PostPageProps) {
                   >
                     <h4 className="font-medium text-lg mb-2 line-clamp-2">{relatedPost.title}</h4>
                     <p className="text-gray-600 text-sm line-clamp-2">{relatedPost.description}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-        
-        {/* 评论区 */}
-          <Comments postId={post.id} postSlug={post.slug} />
-        </div>
-        
-        {/* 文章阅读追踪组件 */}
-        <PostViewTracker postId={post.id} />
-      </div>
-    );
-  } catch (error) {
-    console.error('渲染文章页面失败:', error);
-    notFound();
-  }
-} 
                   </Link>
                 ))}
               </div>

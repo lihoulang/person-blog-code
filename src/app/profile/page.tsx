@@ -1,24 +1,12 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import ProfileForm from '@/components/ProfileForm';
+import Link from 'next/link';
 
 export default function ProfilePage() {
-  const { user } = useAuth();
-
-  if (!user) {
-    return null;
-  }
-
-  return (
-    <div className="bg-white rounded-lg shadow-sm p-8">
-      <h2 className="text-xl font-medium mb-6">个人资料</h2>
-      <p className="text-gray-500 text-sm mb-8">更新您的个人信息和账户设置</p>
-      
-      <ProfileForm />
-    </div>
-  );
-} 
   const { user, isLoading } = useAuth();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
@@ -116,14 +104,4 @@ export default function ProfilePage() {
       </div>
     </div>
   );
-            <button 
-              onClick={() => router.push('/auth/login')}
-              className="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50"
-            >
-              查看登录历史
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+}

@@ -1,0 +1,275 @@
+
+> person-blog@0.1.0 dev
+> node server.js
+
+> 服务器成功运行在 http://localhost:3000
+ ○ Compiling /interview ...
+ ✓ Compiled /interview in 2.6s (558 modules)
+ ✓ Compiled in 235ms (274 modules)
+ GET /interview 200 in 2856ms
+ ○ Compiling /api/auth/me ...
+ ✓ Compiled /api/auth/me in 756ms (294 modules)
+ ✓ Compiled (382 modules)
+ GET /api/auth/me 401 in 1053ms
+ GET /api/interview-questions?category=all&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 1063ms
+ GET /api/auth/me 401 in 19ms
+ GET /api/interview-questions?category=all&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 22ms
+获取题目详情失败: PrismaClientKnownRequestError: 
+Invalid `prisma.interviewQuestion.findUnique()` invocation:
+
+
+The table `main.InterviewSolution` does not exist in the current database.
+    at ri.handleRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:7459)
+    at ri.handleAndLogRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6784)
+    at ri.request (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6491)
+    at async l (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:130:9812)
+    at async GET (webpack-internal:///(rsc)/./src/app/api/interview-questions/[id]/route.ts:25:26)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1576:40)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async NextCustomServer.requestHandlerImpl [as requestHandler] (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:383:13) {
+  code: 'P2021',
+  meta: { modelName: 'InterviewQuestion', table: 'main.InterviewSolution' },
+  clientVersion: '6.13.0'
+}
+ GET /api/interview-questions/4 500 in 1449ms
+ ✓ Compiled /interview/create in 174ms (648 modules)
+ GET /interview/create 200 in 260ms
+ GET /api/auth/me 401 in 19ms
+ GET /api/auth/me 401 in 8ms
+ GET /api/interview-questions/4 404 in 12ms
+ POST /api/interview-questions 200 in 12ms
+ ✓ Compiled /api/interview-solutions in 59ms (388 modules)
+创建解法失败: PrismaClientKnownRequestError: 
+Invalid `prisma.interviewSolution.create()` invocation:
+
+
+Foreign key constraint violated on the foreign key
+    at ri.handleRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:7459)
+    at ri.handleAndLogRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6784)
+    at ri.request (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6491)
+    at async l (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:130:9812)
+    at async POST (webpack-internal:///(rsc)/./src/app/api/interview-solutions/route.ts:144:26)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async NextCustomServer.requestHandlerImpl [as requestHandler] (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:383:13) {
+  code: 'P2003',
+  meta: { modelName: 'InterviewSolution', constraint: null },
+  clientVersion: '6.13.0'
+}
+ POST /api/interview-solutions 500 in 90ms
+创建解法失败: PrismaClientKnownRequestError: 
+Invalid `prisma.interviewSolution.create()` invocation:
+
+
+Foreign key constraint violated on the foreign key
+    at ri.handleRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:7459)
+    at ri.handleAndLogRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6784)
+    at ri.request (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6491)
+    at async l (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:130:9812)
+    at async POST (webpack-internal:///(rsc)/./src/app/api/interview-solutions/route.ts:144:26)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async NextCustomServer.requestHandlerImpl [as requestHandler] (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:383:13) {
+  code: 'P2003',
+  meta: { modelName: 'InterviewSolution', constraint: null },
+  clientVersion: '6.13.0'
+}
+ POST /api/interview-solutions 500 in 7ms
+创建解法失败: PrismaClientKnownRequestError: 
+Invalid `prisma.interviewSolution.create()` invocation:
+
+
+Foreign key constraint violated on the foreign key
+    at ri.handleRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:7459)
+    at ri.handleAndLogRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6784)
+    at ri.request (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6491)
+    at async l (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:130:9812)
+    at async POST (webpack-internal:///(rsc)/./src/app/api/interview-solutions/route.ts:144:26)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async NextCustomServer.requestHandlerImpl [as requestHandler] (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:383:13) {
+  code: 'P2003',
+  meta: { modelName: 'InterviewSolution', constraint: null },
+  clientVersion: '6.13.0'
+}
+ POST /api/interview-solutions 500 in 5ms
+ ✓ Compiled /api/interview-comments in 87ms (390 modules)
+创建评论失败: PrismaClientKnownRequestError: 
+Invalid `prisma.interviewComment.create()` invocation:
+
+
+Foreign key constraint violated on the foreign key
+    at ri.handleRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:7459)
+    at ri.handleAndLogRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6784)
+    at ri.request (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6491)
+    at async l (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:130:9812)
+    at async POST (webpack-internal:///(rsc)/./src/app/api/interview-comments/route.ts:134:25)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async NextCustomServer.requestHandlerImpl [as requestHandler] (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:383:13) {
+  code: 'P2003',
+  meta: { modelName: 'InterviewComment', constraint: null },
+  clientVersion: '6.13.0'
+}
+ POST /api/interview-comments 500 in 119ms
+ POST /api/interview-comments 200 in 6ms
+ ✓ Compiled /api/interview-notes in 61ms (392 modules)
+ POST /api/interview-notes 404 in 92ms
+ GET /api/interview-questions/1 200 in 16ms
+ POST /api/interview-solutions 200 in 15ms
+ GET /api/interview-questions/1 200 in 10ms
+ POST /api/interview-questions 200 in 30ms
+ ✓ Compiled /interview/[id] in 268ms (570 modules)
+ GET /api/interview-questions/2 200 in 13ms
+ ✓ Compiled /api/interview-notes in 51ms (308 modules)
+ GET /api/interview-notes?questionId=2&userId=1 200 in 130ms
+ GET /api/interview-questions/2 200 in 131ms
+ GET /api/interview-notes?questionId=2&userId=1 200 in 8ms
+ POST /api/interview-solutions 200 in 17ms
+ PUT /api/interview-questions/2 200 in 27ms
+ GET /interview 200 in 116ms
+ ✓ Compiled /api/auth/me in 138ms (388 modules)
+ GET /api/interview-questions?category=all&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 242ms
+ GET /api/auth/me 401 in 255ms
+ GET /api/auth/me 401 in 7ms
+ GET /api/interview-questions?category=all&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 23ms
+ GET /interview 200 in 93ms
+ GET /api/interview-questions?category=all&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 10ms
+ GET /api/auth/me 401 in 11ms
+ GET /api/interview-questions?category=all&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 11ms
+ GET /api/auth/me 401 in 11ms
+ GET /interview 200 in 36ms
+ GET /api/interview-questions?category=all&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 11ms
+ GET /api/auth/me 401 in 13ms
+ GET /api/interview-questions?category=all&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 14ms
+ GET /api/auth/me 401 in 11ms
+ GET /api/interview-questions?category=%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 23ms
+ GET /api/interview-questions?category=all&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 17ms
+ GET /interview/1 200 in 54ms
+ ✓ Compiled /api/interview-questions/[id] in 107ms (390 modules)
+ GET /api/auth/me 401 in 196ms
+ GET /api/interview-questions/1 200 in 202ms
+ GET /api/auth/me 401 in 14ms
+ ✓ Compiled /api/interview-notes in 123ms (392 modules)
+ GET /api/interview-notes?questionId=1&userId=1 200 in 207ms
+ GET /api/interview-questions/1 200 in 207ms
+ GET /api/interview-notes?questionId=1&userId=1 200 in 6ms
+ ✓ Compiled /api/interview-comments in 156ms (302 modules)
+创建评论失败: PrismaClientKnownRequestError: 
+Invalid `prisma.interviewComment.create()` invocation:
+
+
+Foreign key constraint violated on the foreign key
+    at ri.handleRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:7459)
+    at ri.handleAndLogRequestError (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6784)
+    at ri.request (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:121:6491)
+    at async l (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/@prisma/client/runtime/library.js:130:9812)
+    at async POST (webpack-internal:///(rsc)/./src/app/api/interview-comments/route.ts:134:25)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async NextCustomServer.requestHandlerImpl [as requestHandler] (/Users/lihoulang/Desktop/未命名文件夹/person-blog/frontend/node_modules/next/dist/server/lib/router-server.js:383:13) {
+  code: 'P2003',
+  meta: { modelName: 'InterviewComment', constraint: null },
+  clientVersion: '6.13.0'
+}
+ POST /api/interview-comments 500 in 218ms
+ ✓ Compiled /api/interview-questions in 48ms (304 modules)
+ GET /api/interview-questions?category=all&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 85ms
+ GET /api/interview-questions?category=all&level=all&type=all&search=&sortBy=frequency&page=1&limit=100 200 in 8ms
+   Reload env: .env
+ ✓ Compiled in 164ms (534 modules)
+ ✓ Compiled /api/interview-questions in 100ms (302 modules)
+ POST /api/interview-questions 200 in 147ms
+ ✓ Compiled /api/interview-solutions in 39ms (304 modules)
+ POST /api/interview-solutions 200 in 68ms
+ POST /api/interview-solutions 200 in 7ms
+ POST /api/interview-solutions 200 in 7ms
+ ✓ Compiled /api/interview-comments in 34ms (306 modules)
+ POST /api/interview-comments 200 in 63ms
+ POST /api/interview-comments 200 in 6ms
+ ✓ Compiled /api/interview-notes in 37ms (308 modules)
+ POST /api/interview-notes 404 in 64ms

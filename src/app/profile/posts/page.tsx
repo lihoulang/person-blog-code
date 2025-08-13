@@ -26,36 +26,7 @@ export default function UserPostsPage() {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm p-8">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-medium">我的文章</h2>
-        <Link 
-          href="/posts/create" 
-          className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors"
-        >
-          写新文章
-        </Link>
-      </div>
-      
-      {posts.length > 0 ? (
-        <div className="divide-y divide-gray-100">
-          {/* 这里应该渲染文章列表，但目前只是示例 */}
-          <p>您还没有发布任何文章。</p>
-        </div>
-      ) : (
-        <div className="text-center py-10">
-          <p className="text-gray-500 mb-4">您还没有发布任何文章</p>
-          <Link 
-            href="/posts/create" 
-            className="inline-block px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
-          >
-            写第一篇文章
-          </Link>
-        </div>
-      )}
-    </div>
-  );
-} 
+    <div className="container mx-auto px-4 py-8">
       <div className="flex space-x-4 mb-6">
         <Link 
           href="/profile" 
@@ -75,20 +46,36 @@ export default function UserPostsPage() {
         >
           我的收藏
         </Link>
+        <Link 
+          href="/profile/comments" 
+          className="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 transition"
+        >
+          我的评论
+        </Link>
       </div>
-      
-      <div className="bg-white shadow rounded-lg p-6">
+
+      <div className="bg-white rounded-lg shadow-sm p-8">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-xl font-medium">我的文章</h2>
+          <Link 
+            href="/posts/create" 
+            className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors"
+          >
+            写新文章
+          </Link>
+        </div>
+        
         {posts.length > 0 ? (
-          <div className="divide-y">
+          <div className="divide-y divide-gray-100">
             {/* 这里应该渲染文章列表，但目前只是示例 */}
             <p>您还没有发布任何文章。</p>
           </div>
         ) : (
-          <div className="text-center py-8">
-            <p className="text-gray-500">您还没有发布任何文章。</p>
+          <div className="text-center py-10">
+            <p className="text-gray-500 mb-4">您还没有发布任何文章</p>
             <Link 
               href="/posts/create" 
-              className="mt-4 inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+              className="inline-block px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
             >
               写第一篇文章
             </Link>
@@ -97,4 +84,4 @@ export default function UserPostsPage() {
       </div>
     </div>
   );
-} 
+}

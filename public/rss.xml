@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+    <channel>
+        <title>个人技术博客</title>
+        <link>https://your-blog-url.com</link>
+        <description>分享Web开发、编程技术和个人见解</description>
+        <lastBuildDate>Wed, 13 Aug 2025 00:43:03 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>Feed for Node.js</generator>
+        <language>zh-CN</language>
+        <image>
+            <title>个人技术博客</title>
+            <url>https://your-blog-url.com/logo.png</url>
+            <link>https://your-blog-url.com</link>
+        </image>
+        <copyright>All rights reserved 2025, 博主</copyright>
+    </channel>
+</rss>

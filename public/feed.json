@@ -1,0 +1,13 @@
+{
+    "version": "https://jsonfeed.org/version/1",
+    "title": "个人技术博客",
+    "home_page_url": "https://your-blog-url.com",
+    "feed_url": "https://your-blog-url.com/feed.json",
+    "description": "分享Web开发、编程技术和个人见解",
+    "icon": "https://your-blog-url.com/logo.png",
+    "author": {
+        "name": "博主",
+        "url": "https://your-blog-url.com"
+    },
+    "items": []
+}

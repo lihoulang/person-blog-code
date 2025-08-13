@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>https://your-blog-url.com</id>
+    <title>个人技术博客</title>
+    <updated>2025-08-13T00:43:03.716Z</updated>
+    <generator>Feed for Node.js</generator>
+    <author>
+        <name>博主</name>
+        <email>example@example.com</email>
+        <uri>https://your-blog-url.com</uri>
+    </author>
+    <link rel="alternate" href="https://your-blog-url.com"/>
+    <link rel="self" href="https://your-blog-url.com/atom.xml"/>
+    <subtitle>分享Web开发、编程技术和个人见解</subtitle>
+    <logo>https://your-blog-url.com/logo.png</logo>
+    <icon>https://your-blog-url.com/favicon.ico</icon>
+    <rights>All rights reserved 2025, 博主</rights>
+</feed>
