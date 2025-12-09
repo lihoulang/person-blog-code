@@ -1,4 +1,4 @@
-import { Document } from 'flexsearch';
+import FlexSearch from 'flexsearch';
 import { getAllPosts } from './blog';
 
 // 搜索索引的缓存
@@ -16,7 +16,7 @@ export type SearchablePost = {
 // 创建搜索索引
 export function createSearchIndex() {
   // 使用Document API，而不是Index API
-  const index = new Document({
+  const index = new (FlexSearch as any).Document({
     document: {
       id: 'id',
       index: [

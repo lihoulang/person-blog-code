@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { searchPosts } from '@/lib/search';
 import { getAllPosts, getLatestPosts } from '@/lib/blog';
 
+export const dynamic = 'force-dynamic';
+
 /**
  * 处理博客搜索请求的API路由
  * GET /api/blog/search
